@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro; // Use this if you’re using TextMeshPro
+using UnityEngine.SceneManagement;
 
 public class scoreScript : MonoBehaviour
 {
@@ -12,10 +13,14 @@ public class scoreScript : MonoBehaviour
         if (input == 1) {
             score = score + input;
             scoreText.text = score.ToString() + " Points";
-            if (score == 1) // for testing purpose
+            if (score == 5) {
                 winText.text = "You Win!";
-        } else if (input == 0)
+                ball.SetActive(false);
+                SceneManager.LoadScene("Level2");
+            }
+        } else if (input == 0) {
             winText.text = "Game Over!";
             ball.SetActive(false);
+        }
     }
 }
